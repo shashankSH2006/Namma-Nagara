@@ -1,0 +1,38 @@
+{
+  "name": "namma-nagara",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Namma Nagara — Intelligent Civic Complaint Management Platform (RG Hackfest 2026, FS-PS02). Demo locality: Kumaraswamy Layout, Bengaluru.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "setup": "npm ci && node server/scripts/configure.mjs",
+    "seed": "npm run seed --workspace server",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "build": "npm run build --workspace client",
+    "start": "npm run start --workspace server",
+    "website": "npm run build && npm run start",
+    "public": "npm run build && node server/scripts/public.mjs",
+    "test:flow": "node server/scripts/e2e-test.mjs",
+    "create-admin": "node --disable-warning=ExperimentalWarning server/scripts/create-admin.mjs",
+    "deploy:snapshot": "node --disable-warning=ExperimentalWarning server/scripts/snapshot-for-deploy.mjs",
+    "check:supabase": "node server/scripts/check-supabase.mjs",
+    "test:cloud": "npm --prefix qa ci --no-audit --no-fund && node qa/check.mjs",
+    "test:cloud:browser": "npm --prefix qa ci --no-audit --no-fund && npm run build && node qa/check.mjs --browser",
+    "app:android:add": "cap add android",
+    "app:sync": "cap sync android",
+    "app:open": "cap open android",
+    "app:check": "node server/scripts/check-app-url.mjs",
+    "app:set-url": "node server/scripts/set-app-url.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  }
+}

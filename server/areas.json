@@ -1,0 +1,47 @@
+[
+  {
+    "zone": "South",
+    "ward": "Jayanagar",
+    "locality": "Jayanagar"
+  },
+  {
+    "zone": "South",
+    "ward": "Kumaraswamy Layout",
+    "locality": "Kumaraswamy Layout"
+  },
+  {
+    "zone": "Central",
+    "ward": "Shivajinagar",
+    "locality": "Shivajinagar"
+  },
+  {
+    "zone": "North",
+    "ward": "Hebbal",
+    "locality": "Hebbal"
+  },
+  {
+    "zone": "East",
+    "ward": "Whitefield",
+    "locality": "Whitefield"
+  },
+  {
+    "zone": "West",
+    "ward": "Vijayanagar",
+    "locality": "Vijayanagar"
+  },
+  {
+    "zone": "North",
+    "ward": "Yelahanka",
+    "locality": "Yelahanka"
+  },
+  {
+    "zone": "East",
+    "ward": "Bellandur",
+    "locality": "Bellandur"
+  },
+  {
+    "zone": "South",
+    "ward": "Begur",
+    "locality": "Begur"
+  }
+]

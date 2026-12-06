@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-navy-50: #eef3fa;
+  --color-navy-100: #d9e3f2;
+  --color-navy-200: #b3c6e3;
+  --color-navy-300: #7f9fcb;
+  --color-navy-400: #4d74ab;
+  --color-navy-500: #2f5690;
+  --color-navy-600: #1f4174;
+  --color-navy-700: #18345e;
+  --color-navy-800: #13294b;
+  --color-navy-900: #0b2545;
+  --color-navy-950: #071a33;
+
+  --color-brand-50: #effcf9;
+  --color-brand-100: #c9f5ec;
+  --color-brand-200: #94eadb;
+  --color-brand-300: #5ad6c5;
+  --color-brand-400: #2bbcaa;
+  --color-brand-500: #14a191;
+  --color-brand-600: #0d8276;
+  --color-brand-700: #0f6860;
+  --color-brand-800: #11534e;
+  --color-brand-900: #124541;
+
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-slide-up: slide-up 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-slate-50 text-slate-800; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+}
+
+/* Reusable component classes (Tailwind v4 custom utilities, so they work with variants and each other). */
+@utility card { @apply rounded-md border border-slate-300 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-navy-900 text-white hover:bg-navy-800 active:bg-navy-950; }
+@utility btn-brand { @apply btn bg-brand-700 text-white hover:bg-brand-800; }
+@utility btn-outline { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+@utility btn-ghost { @apply btn text-slate-600 hover:bg-slate-100; }
+@utility btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+@utility btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+@utility input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none; }
+@utility input-error { @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/15; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-slate-700; }
+@utility field-error { @apply mt-1 text-xs font-medium text-rose-600; }
+@utility table-th { @apply px-4 py-3 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase; }
+@utility table-td { @apply px-4 py-3 text-sm text-slate-700; }
+
+/* Leaflet tweaks */
+.leaflet-container { font-family: var(--font-sans); border-radius: inherit; }
+.leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18); }
+.leaflet-popup-content { margin: 12px 14px; }
+.nn-pin { background: transparent; border: none; }
+
+.bg-grid {
+  background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 2000; padding: .75rem; background: white; color: #102e49; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
